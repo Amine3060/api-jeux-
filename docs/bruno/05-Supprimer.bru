@@ -1,0 +1,18 @@
+meta {
+  name: Supprimer
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("HTTP 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+
+}

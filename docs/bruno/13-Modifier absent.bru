@@ -1,0 +1,32 @@
+meta {
+  name: Modifier absent
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+{
+  "title": "Elden Ring",
+  "editor": "Bandai Namco",
+  "releaseYear": 2022,
+  "genre": "Action-RPG",
+  "rating": 9.5
+}
+}
+
+tests {
+  test("HTTP 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+}

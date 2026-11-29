@@ -1,0 +1,26 @@
+meta {
+  name: JSON invalide
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/games
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+{"title":
+}
+
+tests {
+  test("HTTP 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+}
